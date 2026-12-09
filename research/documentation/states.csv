@@ -1,0 +1,14 @@
+index,symbol,unit,component,meaning
+0,Qsto1,mg,GI,solid stomach carbohydrate
+1,Qsto2,mg,GI,liquid stomach carbohydrate
+2,Qgut,mg,GI,intestinal carbohydrate
+3,Gp,mg/kg,glucose,plasma and rapidly equilibrating glucose mass
+4,Gt,mg/kg,glucose,slow tissue glucose mass
+5,Ip,pmol/kg,insulin,plasma insulin mass
+6,X,pmol/L,remote action,insulin effect above basal
+7,I1,pmol/L,remote action,first hepatic insulin delay
+8,Id,pmol/L,remote action,second hepatic insulin delay
+9,Il,pmol/kg,insulin,liver insulin mass
+10,Isc1,pmol/kg,insulin,subcutaneous insulin depot one
+11,Isc2,pmol/kg,insulin,subcutaneous insulin depot two
+12,Gsc,mg/kg,interstitial,subcutaneous glucose mass
