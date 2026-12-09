@@ -1,0 +1,63 @@
+field,unit,role,status
+Name,text,patient identifier,metadata
+i,index,patient index,metadata
+x0_ 1,mg,initial state x0,initial
+x0_ 2,mg,initial state x1,initial
+x0_ 3,mg,initial state x2,initial
+x0_ 4,mg/kg,initial state x3,initial
+x0_ 5,mg/kg,initial state x4,initial
+x0_ 6,pmol/kg,initial state x5,initial
+x0_ 7,pmol/L,initial state x6,initial
+x0_ 8,pmol/L,initial state x7,initial
+x0_ 9,pmol/L,initial state x8,initial
+x0_10,pmol/kg,initial state x9,initial
+x0_11,pmol/kg,initial state x10,initial
+x0_12,pmol/kg,initial state x11,initial
+x0_13,mg/kg,initial state x12,initial
+BW,kg,body weight and input scaling,RHS
+EGPb,mg/kg/min,basal production,not directly used in RHS
+Gb,mg/dL,basal glucose,not directly used in RHS
+Ib,pmol/L,basal insulin concentration,RHS
+kabs,1/min,intestinal absorption,RHS
+kmax,1/min,solid grinding and maximal emptying,RHS
+kmin,1/min,minimal emptying,RHS
+b,dimensionless,gastric emptying shape,RHS
+d,dimensionless,gastric emptying shape,RHS
+Vg,dL/kg,glucose distribution volume,observation
+Vi,L/kg,insulin distribution volume,RHS
+Ipb,pmol/kg,basal plasma insulin mass,not directly used in RHS
+Vmx,(mg/kg/min)/(pmol/L),insulin dependent utilization gain,RHS
+Km0,mg/kg,utilization half saturation,RHS
+k2,1/min,tissue to plasma transfer,RHS
+k1,1/min,plasma to tissue transfer,RHS
+p2u,1/min,remote insulin action,RHS
+m1,1/min,liver to plasma insulin transfer,RHS
+m5,unverified,hepatic extraction relation,not directly used in RHS
+CL,unverified,clearance field,not directly used in RHS
+HEb,dimensionless,basal hepatic extraction,not directly used in RHS
+m2,1/min,plasma to liver insulin transfer,RHS
+m4,1/min,peripheral insulin clearance,RHS
+m30,1/min,liver insulin clearance,RHS
+Ilb,pmol/kg,basal liver insulin mass,not directly used in RHS
+ki,1/min,hepatic insulin signal delay,RHS
+kp2,1/min,glucose effect on EGP,RHS
+kp3,(mg/kg/min)/(pmol/L),insulin effect on EGP,RHS
+f,dimensionless,bioavailability,RHS
+Gpb,mg/kg,basal plasma glucose mass,not directly used in RHS
+ke1,1/min,renal excretion slope,RHS
+ke2,mg/kg,renal threshold,RHS
+Fsnc,mg/kg/min,insulin independent glucose utilization,RHS
+Gtb,mg/kg,basal tissue glucose mass,not directly used in RHS
+Vm0,mg/kg/min,basal utilization capacity,RHS
+Rdb,unverified,basal disposal field,not directly used in RHS
+PCRb,unverified,basal clearance field,not directly used in RHS
+kd,1/min,SC insulin depot transfer,RHS
+ksc,1/min,interstitial glucose lag,RHS
+ka1,1/min,SC depot one absorption,RHS
+ka2,1/min,SC depot two absorption,RHS
+dosekempt,unverified,gastric dose field,not directly used in RHS
+u2ss,pmol/kg/min,steady state insulin rate,controller and RHS logging
+isc1ss,pmol/kg,steady state SC insulin depot one,not directly used in RHS
+isc2ss,pmol/kg,steady state SC insulin depot two,not directly used in RHS
+kp1,mg/kg/min,EGP intercept,RHS
+patient_history,unverified,history field,not directly used in RHS
