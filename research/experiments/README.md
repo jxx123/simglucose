@@ -1,3 +1,15 @@
 # MP001 baseline reproduction — experiment plan
-Research-only synthetic scenarios. Use original BBController, fixed sensor seed 42, Dexcom, Insulet, default initial states, 24 hours, fixed start midnight. EXP-001 adult#001 meals (8,45),(13,70),(19,60); EXP-002 same except lunch 100 g; EXP-003 same reference meals on child#001 and adolescent#001 (adult reference reused). These are hypothetical virtual-patient inputs, not clinical instructions.
-Use upstream examples/advanced_tutorial.py as starting point. Record whether done was reached and report actual duration; do not imply all runs completed. Save each run to a unique folder to avoid overwriting identical patient names. Collect BG (noise-free interstitial), CGM, CHO, insulin, LBGI, HBGI, Risk. Document sample interval; CHO/insulin are interval averages, use integration over interval for totals. In show_history, inputs align to interval starts and glucose endpoints are one row later; final input may be NaN. TIR/TBR/TAR thresholds 70–180 mg/dL; define whether based on CGM or BG, omit initial point when using equal intervals and report early termination. Compare matched scenarios, not population-level inference from one patient per group. No experiment results yet.
+Research-only synthetic scenarios. From repository root after installing upstream dependencies:
+```sh
+python -m research.experiments.run_demo --case all --model original
+python -m research.experiments.run_demo --case EXP-001 --model modular
+```
+The second command is optional after core verification. Each run creates a unique output folder, with per-case interval CSV, upstream history CSV, trace PNG, metadata JSON and summary CSV. Stop at environment done and report actual duration.
+| ID | Patient | CHO at 08:00, 13:00, 19:00 |
+|---|---|---|
+| EXP-001 | adult#001 | 45, 70, 60 g |
+| EXP-002 | adult#001 | 45, 100, 60 g |
+| EXP-003-child | child#001 | 45, 70, 60 g |
+| EXP-003-adolescent | adolescent#001 | 45, 70, 60 g |
+The adult baseline doubles as adult comparison in EXP-003. Same Dexcom (3 min), Insulet, seed 42, original BB controller and default initial states. These are hypothetical virtual-patient inputs, not clinical instructions.
+The interval CSV aligns averaged BG, CGM and announced meal/insulin rates to explicit interval start/end and records endpoint physiological states separately. Announced CHO is not necessarily consumed or absorbed in that interval. TIR/TBR/TAR are interval-duration-weighted CGM summaries, CV uses population SD, insulin total integrates delivered rate. Early terminations are not comparable to full-day runs without caveats. Inspect output before drawing conclusions; no population inference from one patient per group. No experiment results claimed. Runtime testing pending.
